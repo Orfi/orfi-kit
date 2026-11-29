@@ -1,5 +1,5 @@
 {
-  "description": "orfi-kit enforcement hooks (OpenAI Codex). Five of the seven shared scripts are wired: PreToolUse/Bash -> orfi-kit-enforce-sync.sh (deny), PostToolUse -> both format verifiers (advisory). The two Stop contracts (enforce-brevity, verify-skill-contract) are deliberately NOT wired: Codex's transcript format is not a stable interface for hooks, and wiring them would produce guardrails that always pass. The two PreToolUse convention loaders are also not wired — plain stdout is ignored by Codex; the conventions arrive declaratively via AGENTS.md instead. Honest gaps, never faked. All scripts live in ~/.claude/hooks (shared single source for all four runtimes) and must run from Git Bash on Windows.",
+  "description": "orfi-kit enforcement hooks (OpenAI Codex). Five of the seven shared scripts are wired: PreToolUse/Bash -> orfi-kit-enforce-sync.sh (deny), PostToolUse -> both format verifiers (advisory). The two Stop contracts (enforce-brevity, verify-skill-contract) are deliberately NOT wired: Codex's transcript format is not a stable interface for hooks, and wiring them would produce guardrails that always pass. The two PreToolUse convention loaders are wired through orfi-kit-run-conventions.ps1, which normalizes the Codex payload and returns the conventions (plus XML-doc / Doxygen rules) as hookSpecificOutput.additionalContext on Windows. Honest gaps, never faked. All scripts live in ~/.claude/hooks (shared single source for all four runtimes) and must run from Git Bash on Windows.",
   "hooks": {
     "PreToolUse": [
       {
@@ -11,6 +11,25 @@
             "timeout": 10,
             "statusMessage": "orfi-kit: checking sync guard",
             "commandWindows": "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"@ORFI_CODEX_HOME@/.claude/hooks/orfi-run-codex-hook.ps1\" -HookName enforce-sync"
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|apply_patch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "ORFI_HOOK_PLATFORM=codex bash \"$HOME/.claude/hooks/orfi-kit-run-conventions.sh\" load-csharp-conventions codex",
+            "timeout": 10,
+            "statusMessage": "orfi-kit: loading C# conventions",
+            "commandWindows": "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"@ORFI_CODEX_HOME@/.claude/hooks/orfi-kit-run-conventions.ps1\" -HookName load-csharp-conventions -Platform codex"
+          },
+          {
+            "type": "command",
+            "command": "ORFI_HOOK_PLATFORM=codex bash \"$HOME/.claude/hooks/orfi-kit-run-conventions.sh\" load-cpp-conventions codex",
+            "timeout": 10,
+            "statusMessage": "orfi-kit: loading C/C++ conventions",
+            "commandWindows": "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"@ORFI_CODEX_HOME@/.claude/hooks/orfi-kit-run-conventions.ps1\" -HookName load-cpp-conventions -Platform codex"
           }
         ]
       }

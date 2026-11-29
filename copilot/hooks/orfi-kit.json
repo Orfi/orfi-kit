@@ -9,6 +9,22 @@
         "powershell": "& '@ORFI_COPILOT_HOME@/.claude/hooks/orfi-run-hook.ps1' enforce-sync",
         "env": { "ORFI_HOOK_PLATFORM": "copilot" },
         "timeoutSec": 10
+      },
+      {
+        "type": "command",
+        "matcher": "Write|Edit|MultiEdit|edit|create",
+        "bash": "d=\"@ORFI_COPILOT_HOME@\"; x=${d%%:*}; r=${d#*:}; t=\"$d/.claude/hooks/orfi-kit-run-conventions.sh\"; [ -f \"$t\" ] || t=\"/mnt/$(printf \"%s\" \"$x\" | tr \"A-Z\" \"a-z\")$r/.claude/hooks/orfi-kit-run-conventions.sh\"; [ -f \"$t\" ] || t=\"/c$r/.claude/hooks/orfi-kit-run-conventions.sh\"; bash \"$t\" load-csharp-conventions copilot",
+        "powershell": "& '@ORFI_COPILOT_HOME@/.claude/hooks/orfi-kit-run-conventions.ps1' -HookName load-csharp-conventions -Platform copilot",
+        "env": { "ORFI_HOOK_PLATFORM": "copilot" },
+        "timeoutSec": 10
+      },
+      {
+        "type": "command",
+        "matcher": "Write|Edit|MultiEdit|edit|create",
+        "bash": "d=\"@ORFI_COPILOT_HOME@\"; x=${d%%:*}; r=${d#*:}; t=\"$d/.claude/hooks/orfi-kit-run-conventions.sh\"; [ -f \"$t\" ] || t=\"/mnt/$(printf \"%s\" \"$x\" | tr \"A-Z\" \"a-z\")$r/.claude/hooks/orfi-kit-run-conventions.sh\"; [ -f \"$t\" ] || t=\"/c$r/.claude/hooks/orfi-kit-run-conventions.sh\"; bash \"$t\" load-cpp-conventions copilot",
+        "powershell": "& '@ORFI_COPILOT_HOME@/.claude/hooks/orfi-kit-run-conventions.ps1' -HookName load-cpp-conventions -Platform copilot",
+        "env": { "ORFI_HOOK_PLATFORM": "copilot" },
+        "timeoutSec": 10
       }
     ],
     "PostToolUse": [

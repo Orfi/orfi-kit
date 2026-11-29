@@ -308,6 +308,9 @@ remove_codex_skills() {
 install_codex_hooks() {
   mkdir -p "$HOME/.codex"
   place "$REPO_DIR/codex/orfi-run-codex-hook.ps1" "$CLAUDE_HOOKS/orfi-run-codex-hook.ps1"
+  place "$REPO_DIR/claude/hooks/orfi-kit-run-conventions.ps1" "$CLAUDE_HOOKS/orfi-kit-run-conventions.ps1"
+  place "$REPO_DIR/claude/hooks/orfi-kit-run-conventions.sh" "$CLAUDE_HOOKS/orfi-kit-run-conventions.sh"
+  lf_normalize "$CLAUDE_HOOKS/orfi-kit-run-conventions.sh"
   local render_home="$HOME"
   if command -v cygpath >/dev/null 2>&1; then render_home="$(cygpath -m "$HOME")"; fi
   local escaped_home; escaped_home="$(printf '%s' "$render_home" | sed 's/[\\&|]/\\&/g')"
@@ -804,6 +807,10 @@ install_copilot_hooks() {
   # The ps1 runner the powershell field calls; lives next to the shared hooks.
   place "$REPO_DIR/claude/hooks/orfi-run-hook.ps1" "$CLAUDE_HOOKS/orfi-run-hook.ps1"
   lf_normalize "$CLAUDE_HOOKS/orfi-run-hook.ps1"
+  # Adapter for the PreToolUse convention loaders (payload + additionalContext).
+  place "$REPO_DIR/claude/hooks/orfi-kit-run-conventions.ps1" "$CLAUDE_HOOKS/orfi-kit-run-conventions.ps1"
+  place "$REPO_DIR/claude/hooks/orfi-kit-run-conventions.sh" "$CLAUDE_HOOKS/orfi-kit-run-conventions.sh"
+  lf_normalize "$CLAUDE_HOOKS/orfi-kit-run-conventions.sh"
   say "  wrote $COPILOT_HOOKS/orfi-kit.json (script home: $hooks_home)"
 }
 

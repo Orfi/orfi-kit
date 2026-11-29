@@ -542,6 +542,9 @@ function Unwire-ConventionHooks {
 
 function Install-CodexHooks {
     Place (Join-Path $RepoDir 'codex/orfi-run-codex-hook.ps1') (Join-Path $ClaudeHooks 'orfi-run-codex-hook.ps1')
+    Place (Join-Path $RepoDir 'claude/hooks/orfi-kit-run-conventions.ps1') (Join-Path $ClaudeHooks 'orfi-kit-run-conventions.ps1')
+    Place (Join-Path $RepoDir 'claude/hooks/orfi-kit-run-conventions.sh') (Join-Path $ClaudeHooks 'orfi-kit-run-conventions.sh')
+    Normalize-Lf (Join-Path $ClaudeHooks 'orfi-kit-run-conventions.sh')
     $renderHome = $Home_ -replace '\\', '/'
     $ours = ((Get-Content -Raw $CodexHooksJsonSrc).Replace('@ORFI_CODEX_HOME@', $renderHome)) | ConvertFrom-Json
     $dir = Split-Path -Parent $CodexHooksJson
@@ -690,6 +693,9 @@ function Install-CopilotHooks {
     [System.IO.File]::WriteAllText($dest, $rendered, [System.Text.UTF8Encoding]::new($false))
     Place (Join-Path $RepoDir 'claude/hooks/orfi-run-hook.ps1') (Join-Path $ClaudeHooks 'orfi-run-hook.ps1')
     Normalize-Lf (Join-Path $ClaudeHooks 'orfi-run-hook.ps1')
+    Place (Join-Path $RepoDir 'claude/hooks/orfi-kit-run-conventions.ps1') (Join-Path $ClaudeHooks 'orfi-kit-run-conventions.ps1')
+    Place (Join-Path $RepoDir 'claude/hooks/orfi-kit-run-conventions.sh') (Join-Path $ClaudeHooks 'orfi-kit-run-conventions.sh')
+    Normalize-Lf (Join-Path $ClaudeHooks 'orfi-kit-run-conventions.sh')
     Say "  wrote $dest (script home: $hooksHome)"
 }
 
