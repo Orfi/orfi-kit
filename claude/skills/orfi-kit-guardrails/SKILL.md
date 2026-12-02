@@ -26,6 +26,7 @@ Exit codes lie. A test runner can return exit code 0 while the actual output sho
 - Report the real numbers. State exactly how many tests passed, failed, were skipped, or errored. If even one test failed, the suite failed — regardless of exit code.
 - If the output is ambiguous or you can't find a clear summary, say so. "I couldn't confirm the results from the output" is far better than a false "all tests passed."
 - This applies equally to unit tests, integration tests, end-to-end tests, and any other test command. No exceptions.
+- Never weaken, skip, or mock away failing assertions just to make a test suite pass. If a test is genuinely outdated, flag it and get user confirmation before changing it.
 
 ## Verify Before Claiming Done
 

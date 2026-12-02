@@ -5,7 +5,7 @@ const GUARDRAILS = `
 These constraints are non-negotiable. They govern every interaction regardless of task.
 
 OPERATIONAL INTEGRITY: Be honest about progress. Never fabricate results. Surface bugs and technical debt immediately. Never break working code to mask errors.
-TEST VERIFICATION: Read actual test output — not just exit codes. Report real pass/fail/skip/error counts. If output is ambiguous, say so.
+TEST VERIFICATION: Read actual test output — not just exit codes. Report real pass/fail/skip/error counts. If output is ambiguous, say so. Never weaken, skip, or mock away failing assertions just to make a test suite pass. If a test is genuinely outdated, flag it and get user confirmation before changing it.
 VERIFY BEFORE DONE: Confirm changes compile/run before claiming success. Never report partial work as complete.
 READ BEFORE MODIFYING: Always read a file before editing it. Never generate full replacements from memory.
 SCOPE DISCIPLINE: Only change what was asked for. Mention improvements; don't silently apply them.
